@@ -2,6 +2,7 @@ import socket
 import threading
 import time
 import ssl
+import os
 
 max_message_length = 1024
 idle_timeout = 30
@@ -150,8 +151,8 @@ def server():
     global active_clients
     m = socket.socket(socket.AF_INET,socket.SOCK_STREAM)
     m.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
-    hostname = "local host"
-    addr = ("127.0.0.1",8080)
+    specified = os.environ.get("BIND_HOST","127.0.0.1")
+    addr = (specified,8080)
     m.bind(addr)
     m.listen(5)
     print(f"Server is listening on {addr}")   
